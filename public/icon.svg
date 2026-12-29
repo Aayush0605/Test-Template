@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Apna Flow">
+  <defs>
+    <linearGradient id="ms" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A8E6CF"/>
+      <stop offset="100%" stop-color="#B8DDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#ms)"/>
+  <path d="M164 352V208c0-20 16-36 36-36h104c12 0 22 10 22 22s-10 22-22 22H208v136c0 12-10 22-22 22s-22-10-22-22Z" fill="#24202E"/>
+  <path d="M244 352v-74c0-18 14-32 32-32h66c12 0 22 10 22 22s-10 22-22 22h-54v62c0 12-10 22-22 22s-22-10-22-22Z" fill="#24202E" opacity="0.65"/>
+  <circle cx="348" cy="346" r="24" fill="#24202E"/>
+</svg>

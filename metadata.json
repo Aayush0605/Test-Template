@@ -1,0 +1,6 @@
+{
+  "name": "Apna Flow — PWA Work Plan",
+  "description": "Interactive Progressive Web App roadmap, engineering task board, caching blueprint, readiness audit, and GitHub export planner for the Apna Flow repository.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-mint-bg: #e8f6f4;
+  --color-mint-bg-dark: #0f2029;
+  --color-ink: #24202e;
+  --color-ink-dark: #f5f3fa;
+  --color-mint: #a8e6cf;
+  --color-sky: #b8ddf8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #e8f6f4;
+    color: #24202e;
+  }
+
+  .dark body {
+    background-color: #0f2029;
+    color: #f5f3fa;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #24202e;
+    outline-offset: 2px;
+  }
+
+  .dark *:focus-visible {
+    outline: 2px solid #a8e6cf;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Soft ambient mint & sky fog behind glass cards */
+.mint-sky-fog {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(640px circle at 12% 10%, rgba(168, 230, 207, 0.58), transparent 62%),
+    radial-gradient(580px circle at 88% 18%, rgba(184, 221, 248, 0.62), transparent 62%),
+    radial-gradient(520px circle at 78% 86%, rgba(168, 230, 207, 0.42), transparent 60%),
+    radial-gradient(520px circle at 18% 82%, rgba(184, 221, 248, 0.4), transparent 60%),
+    #e8f6f4;
+}
+
+.dark .mint-sky-fog {
+  background:
+    radial-gradient(640px circle at 12% 10%, rgba(168, 230, 207, 0.14), transparent 62%),
+    radial-gradient(580px circle at 88% 18%, rgba(184, 221, 248, 0.15), transparent 62%),
+    radial-gradient(520px circle at 78% 86%, rgba(168, 230, 207, 0.1), transparent 60%),
+    radial-gradient(520px circle at 18% 82%, rgba(184, 221, 248, 0.1), transparent 60%),
+    #0f2029;
+}
+
+/* Glass cards: translucent surface, thin light border, backdrop blur */
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 30px -14px rgba(36, 32, 46, 0.14);
+}
+
+.dark .glass-card {
+  background: rgba(22, 42, 53, 0.72);
+  border: 1px solid rgba(245, 243, 250, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.5);
+}
+
+/* Clay buttons: soft rounded shape, outer shadow + inner highlight */
+.clay-mint {
+  background-color: #a8e6cf;
+  color: #24202e;
+  box-shadow:
+    0 8px 18px -6px rgba(36, 32, 46, 0.18),
+    inset 0 2px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -3px 6px rgba(36, 32, 46, 0.08);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.clay-mint:hover {
+  filter: brightness(0.97);
+}
+
+.clay-mint:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.clay-sky {
+  background-color: #b8ddf8;
+  color: #24202e;
+  box-shadow:
+    0 8px 18px -6px rgba(36, 32, 46, 0.18),
+    inset 0 2px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -3px 6px rgba(36, 32, 46, 0.08);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.clay-sky:hover {
+  filter: brightness(0.97);
+}
+
+.clay-sky:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.clay-neutral {
+  background: rgba(255, 255, 255, 0.88);
+  color: #24202e;
+  box-shadow:
+    0 6px 14px -6px rgba(36, 32, 46, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(36, 32, 46, 0.05);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+.dark .clay-neutral {
+  background: rgba(34, 59, 73, 0.9);
+  color: #f5f3fa;
+  box-shadow:
+    0 6px 16px -6px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(245, 243, 250, 0.12),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.clay-neutral:hover {
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.dark .clay-neutral:hover {
+  background: rgba(44, 73, 89, 0.95);
+}
+
+.clay-neutral:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media print {
+  .mint-sky-fog,
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .glass-card {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+}
